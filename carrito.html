@@ -115,12 +115,12 @@
 
             <fieldset class="methods">
               <legend>¿Cómo quieres pedir?</legend>
+              <label class="method"><input type="radio" name="m" value="wa" ${method === "wa" ? "checked" : ""}><span class="method__dot" aria-hidden="true"></span>
+                <span><strong>${METHODS.wa.titulo}</strong><span>Enviamos tu carrito a Hernán y coordinan pago y entrega.</span><span class="tag">Yape · Plin · Transferencia</span></span></label>
               <label class="method"><input type="radio" name="m" value="contra" ${method === "contra" ? "checked" : ""}><span class="method__dot" aria-hidden="true"></span>
                 <span><strong>${METHODS.contra.titulo}</strong><span>Llenas tus datos y pagas cuando recibes. Sin pago en la web.</span><span class="tag">${esc(zonas)}</span></span></label>
               <label class="method"><input type="radio" name="m" value="eworld" ${method === "eworld" ? "checked" : ""}><span class="method__dot" aria-hidden="true"></span>
                 <span><strong>${METHODS.eworld.titulo}</strong><span>Transferencia bancaria y envío a domicilio por DXN.</span><span class="tag">Requiere registro de miembro</span></span></label>
-              <label class="method"><input type="radio" name="m" value="wa" ${method === "wa" ? "checked" : ""}><span class="method__dot" aria-hidden="true"></span>
-                <span><strong>${METHODS.wa.titulo}</strong><span>Enviamos tu carrito a Hernán y coordinan pago y entrega.</span><span class="tag">Yape · Plin · Transferencia</span></span></label>
             </fieldset>
 
             <button class="btn btn-solid btn-block" type="button" id="go-checkout" ${method ? "" : "disabled"}>Finalizar compra · ${money(total)}</button>

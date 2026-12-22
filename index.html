@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rumbo a la Libertad — Hernán Quispe Supo · Productos DXN en Sicuani</title>
-  <meta name="description" content="La marca de Hernán Quispe Supo, Diamante Corona con 10 años en DXN. Productos con Ganoderma, Centro de Servicio en Sicuani, pedidos contra entrega, por WhatsApp o DXN eWorld.">
+  <meta name="description" content="La marca de Hernán Quispe Supo, Diamante Corona con 10 años en DXN. Productos con Ganoderma, Centro de Servicio en Sicuani, pedidos por WhatsApp, contra entrega o en DXN eWorld.">
   <meta property="og:title" content="Rumbo a la Libertad — Hernán Quispe Supo">
   <meta property="og:description" content="Bienestar natural con productos DXN y acompañamiento para emprender. Centro de Servicio en Sicuani, Cusco.">
   <meta property="og:type" content="website">
@@ -96,27 +96,27 @@
           <div>
             <p class="eyebrow">Cómo pedir</p>
             <h2 id="ways-title">Tres formas de pedir. <em>Tú eliges.</em></h2>
-            <p class="lead">Paga cuando recibes, compra en la tienda oficial de DXN o escríbenos directamente.</p>
+            <p class="lead">Escríbenos directamente, paga cuando recibes o compra en la tienda oficial de DXN.</p>
           </div>
         </div>
         <div class="ways">
-          <article class="way bg-stone reveal" style="background:var(--stone)">
+          <article class="way reveal" style="background:var(--stone)">
             <span class="way__num">01</span>
-            <h3>Pedido contra entrega <em>Paga al recibir</em></h3>
-            <p>Elige tus productos, llena tus datos y confirma. No pagas nada en la web: pagas cuando recibes tu pedido. Disponible en Sicuani y Cusco.</p>
-            <a class="btn btn-solid" href="tienda.html">Elegir productos</a>
+            <h3>Pedido por WhatsApp <em>Atención directa</em></h3>
+            <p>Escríbenos, cuéntanos qué necesitas y coordinamos el pago por Yape, Plin o transferencia, y la entrega o el recojo en tienda.</p>
+            <a class="btn btn-solid" id="way-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
           </article>
           <article class="way reveal" style="background:var(--stone)">
             <span class="way__num">02</span>
-            <h3>Compra online <em>DXN eWorld</em></h3>
-            <p>Compra en la tienda oficial de DXN con pago por transferencia bancaria y envío a domicilio. Necesitas registrarte como miembro antes de comprar.</p>
-            <button class="btn" type="button" data-eworld>Cómo comprar en eWorld</button>
+            <h3>Pedido contra entrega <em>Paga al recibir</em></h3>
+            <p>Elige tus productos, llena tus datos y confirma. No pagas nada en la web: pagas cuando recibes tu pedido. Disponible en Sicuani y Cusco.</p>
+            <a class="btn" href="tienda.html">Elegir productos</a>
           </article>
           <article class="way reveal" style="background:var(--stone)">
             <span class="way__num">03</span>
-            <h3>Pedido por WhatsApp <em>Atención directa</em></h3>
-            <p>Escríbenos, cuéntanos qué necesitas y coordinamos el pago por Yape, Plin o transferencia, y la entrega o el recojo en tienda.</p>
-            <a class="btn" id="way-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+            <h3>Compra online <em>DXN eWorld</em></h3>
+            <p>Compra en la tienda oficial de DXN con pago por transferencia bancaria y envío a domicilio. Necesitas registrarte como miembro antes de comprar.</p>
+            <button class="btn" type="button" data-eworld>Cómo comprar en eWorld</button>
           </article>
         </div>
       </div>
@@ -133,8 +133,8 @@
         <div class="numbers">
           <div class="numbers__item reveal"><strong>10</strong><h3>Años en DXN</h3><p>Una década de experiencia con los productos y el negocio.</p></div>
           <div class="numbers__item reveal"><strong>1</strong><h3>Centro de Servicio</h3><p>En el Jr. Comercio 212, en el corazón de Sicuani.</p></div>
-          <div class="numbers__item reveal"><strong>3</strong><h3>Formas de pedir</h3><p>Contra entrega, DXN eWorld o WhatsApp.</p></div>
-          <div class="numbers__item reveal"><strong>15</strong><h3>Productos</h3><p>Cafés, bebidas, suplementos y cuidado personal.</p></div>
+          <div class="numbers__item reveal"><strong>3</strong><h3>Formas de pedir</h3><p>Por WhatsApp, contra entrega o en DXN eWorld.</p></div>
+          <div class="numbers__item reveal"><strong id="num-productos">75</strong><h3>Productos DXN</h3><p id="num-productos-txt">En 9 categorías: cafés, tés, bebidas, nutrición, suplementos, cuidado personal y hogar.</p></div>
         </div>
       </div>
     </section>
@@ -243,6 +243,8 @@
       document.querySelectorAll('[data-site="horario"]').forEach(e => e.textContent = S.tienda.horario);
       document.querySelectorAll('[data-fb]').forEach(e => e.href = S.redes.facebook);
 
+      document.getElementById("num-productos").textContent = PRODUCTOS.length;
+      document.getElementById("num-productos-txt").textContent = `En ${CATEGORIAS.length} categorías: cafés, tés, bebidas, nutrición, suplementos, cuidado personal y hogar.`;
       const heroMedia = document.getElementById("hero-media");
       heroMedia.classList.add("hero__media--duo");
       heroMedia.parentElement.classList.add("hero--duo");

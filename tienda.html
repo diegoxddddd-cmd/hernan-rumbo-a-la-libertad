@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tienda — Rumbo a la Libertad · Productos DXN</title>
-  <meta name="description" content="Cafés, bebidas, suplementos y cuidado personal DXN. Pide contra entrega, por WhatsApp o en DXN eWorld.">
+  <meta name="description" content="Cafés, bebidas, suplementos y cuidado personal DXN. Pide por WhatsApp, contra entrega o en DXN eWorld.">
   <meta name="theme-color" content="#0c0c0c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='50%25' y='58%25' font-family='Georgia' font-style='italic' font-size='40' fill='%23fff' text-anchor='middle' dominant-baseline='middle'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@
         <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><span>Tienda</span></nav>
         <p class="eyebrow">Catálogo DXN</p>
         <h1 id="shop-title">Productos naturales <em>para cada momento.</em></h1>
-        <p class="lead" id="shop-lead">Elige tus productos y, al finalizar, decide cómo pedir: contra entrega, en DXN eWorld o por WhatsApp.</p>
+        <p class="lead" id="shop-lead">Elige tus productos y, al finalizar, decide cómo pedir: por WhatsApp, contra entrega o en DXN eWorld.</p>
       </div>
     </section>
 
@@ -57,7 +57,7 @@
         list.innerHTML = items.length ? items.map(productCard).join("") : '<p class="empty">No hay productos en esta categoría.</p>';
         const cat = CATEGORIAS.find(c => c.id === current);
         document.getElementById("shop-title").innerHTML = cat ? `${cat.nombre}. <em>${cat.sub}.</em>` : "Productos naturales <em>para cada momento.</em>";
-        document.getElementById("shop-lead").textContent = cat ? cat.desc + " Pide contra entrega, en DXN eWorld o por WhatsApp." : "Elige tus productos y, al finalizar, decide cómo pedir: contra entrega, en DXN eWorld o por WhatsApp.";
+        document.getElementById("shop-lead").textContent = cat ? cat.desc + " Pide por WhatsApp, contra entrega o en DXN eWorld." : "Elige tus productos y, al finalizar, decide cómo pedir: por WhatsApp, contra entrega o en DXN eWorld.";
         document.title = (cat ? cat.nombre + " — " : "Tienda — ") + "Rumbo a la Libertad";
         reveal(list);
       }
