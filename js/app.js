@@ -169,12 +169,21 @@
   window.eworldInfo = eworldInfo;
 
   /* ---------- Tarjeta de producto ---------- */
+  /* Foto del producto, o tarjeta con su nombre si no hay foto oficial */
+  function prodImg(p, attrs) {
+    if (p.foto === false) {
+      return `<div class="ptile" role="img" aria-label="${esc(p.nombre)}"><span class="ptile__brand">DXN</span><span class="ptile__name">${esc(p.nombre)}</span><span class="ptile__sub">${esc(p.sub || "")}</span></div>`;
+    }
+    return `<img src="${p.img}" alt="${esc(p.nombre)}" ${attrs || 'loading="lazy" width="689" height="900"'}>`;
+  }
+  window.prodImg = prodImg;
+
   function productCard(p) {
     return `
 <article class="card reveal">
   <a class="card__media" href="producto.html?p=${p.id}">
     ${p.tag ? `<span class="chip">${esc(p.tag)}</span>` : ""}
-    <img src="${p.img}" alt="${esc(p.nombre)}" loading="lazy" width="720" height="900">
+    ${prodImg(p)}
   </a>
   <div class="card__body">
     <div class="card__top"><a class="card__name" href="producto.html?p=${p.id}">${esc(p.nombre)}</a><span class="card__price">${money(p.precio)}</span></div>

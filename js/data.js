@@ -43,143 +43,197 @@ window.SITE = {
   }
 };
 
-/* Imágenes provisionales (Unsplash). Reemplázalas por fotos propias
-   en img/productos/ y cambia la ruta en cada producto. */
 const U = (id, w) => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w || 900) + "&q=80";
+/* Fotos de producto: img/productos/<id>.jpg (fotos oficiales de dxn2u.com). */
+const IMG = (id) => "img/productos/" + id + ".jpg";
 
 window.CATEGORIAS = [
-  { id: "cafes", nombre: "Cafés", sub: "Con Ganoderma", desc: "Tu café de siempre, con extracto de Ganoderma.", img: U("1541167760496-1628856ab772") },
-  { id: "bebidas", nombre: "Bebidas", sub: "Para toda la familia", desc: "Cacao, noni y tés para cualquier momento.", img: U("1542990253-0d0f5be5f0ed") },
-  { id: "suplementos", nombre: "Suplementos", sub: "Ganoderma y spirulina", desc: "Cápsulas y tabletas para tu rutina diaria.", img: U("1630623081968-3d73bc9b39ff") },
-  { id: "cuidado-personal", nombre: "Cuidado personal", sub: "Día a día", desc: "Pasta dental, jabón y champú con Ganoderma.", img: U("1584305574647-0cc949a2bb9f") },
-  { id: "piel", nombre: "Cuidado de la piel", sub: "Rutina facial y corporal", desc: "Limpieza e hidratación para cada día.", img: U("1581182800629-7d90925ad072") }
+  { id: "cafes", nombre: "Cafés", sub: "Con Ganoderma", desc: "Lingzhi, Zhi Mocha, Vita Café, Civattino y más.", img: IMG("lingzhi-coffee-3-en-1") },
+  { id: "ootea", nombre: "Línea Ootea", sub: "Café con té oolong", desc: "Mezclas de café y té oolong en sobres individuales.", img: IMG("ootea-zhi-mocha-mix") },
+  { id: "tes", nombre: "Tés e infusiones", sub: "Oolong, Oocha y más", desc: "Tés, lattes y bebidas de hierbas para cada momento.", img: IMG("oozhi-tea") },
+  { id: "bebidas", nombre: "Bebidas y cacao", sub: "Para toda la familia", desc: "Cocozhi, Morinzhi, enzimas y bebidas listas.", img: IMG("cocozhi") },
+  { id: "nutricion", nombre: "Nutrición y despensa", sub: "Cereales, miel y más", desc: "Cereales, frutos secos, mieles, condimentos y fideos.", img: IMG("spirulina-cereal") },
+  { id: "suplementos", nombre: "Spirulina y aceites", sub: "Para tu rutina diaria", desc: "Spirulina en tabletas y aceite de coco VCO-L.", img: IMG("spirulina") },
+  { id: "piel", nombre: "Cuidado de la piel", sub: "Línea Aloe.V", desc: "Limpieza, tónico, hidratación y mascarilla con aloe vera.", img: IMG("aloev-nutricare-cream") },
+  { id: "cuidado-personal", nombre: "Cuidado personal", sub: "Línea Ganozhi", desc: "Pasta dental, champú, jabón y body foam con Ganoderma.", img: IMG("shampoo-ganozhi") },
+  { id: "hogar", nombre: "Hogar y accesorios", sub: "Para tu casa", desc: "Olla a presión, sistema de agua, tazas y más.", img: IMG("olla-presion") }
 ];
 
-/* PRODUCTOS
-   - precio: POR CONFIRMAR. Debe ser el precio oficial de DXN Perú
-     (el reglamento DXN §13 no permite cambiarlo ni hacer descuentos propios).
-   - Las descripciones evitan afirmaciones de salud (reglamento DXN §26.4). */
+/* PRODUCTOS — precios públicos de la lista oficial DXN Perú que envió Hernán.
+   Descripciones redactadas a partir de la ficha oficial de cada producto en dxn2u.com,
+   sin afirmaciones de salud (reglamento DXN §26.4).
+   foto: false → el producto no tiene foto oficial y se muestra una tarjeta con su nombre. */
+const P = (id, cat, nombre, precio, sub, presentacion, desc, extra) =>
+  Object.assign({ id, cat, nombre, precio, sub, presentacion, desc, img: IMG(id) }, extra || {});
+
 window.PRODUCTOS = [
-  {
-    id: "lingzhi-coffee-3-en-1", cat: "cafes", nombre: "Lingzhi Coffee 3 en 1", sub: "Café con Ganoderma",
-    precio: 75, presentacion: "Caja de 20 sobres × 21 g", tag: "Más pedido", destacado: true,
-    img: U("1541167760496-1628856ab772"),
-    desc: "Café instantáneo con crema, azúcar y extracto de Ganoderma. Suave, cremoso y listo en segundos.",
-    uso: "Disuelve un sobre en 150 ml de agua caliente. Remueve y disfruta.",
-    ingredientes: "Café instantáneo, crema no láctea, azúcar y extracto de Ganoderma."
-  },
-  {
-    id: "lingzhi-black-coffee-2-en-1", cat: "cafes", nombre: "Lingzhi Black Coffee 2 en 1", sub: "Café negro",
-    precio: 70, presentacion: "Caja de 20 sobres × 12 g",
-    img: U("1610632380989-680fe40816c6"),
-    desc: "Café negro con azúcar y extracto de Ganoderma, de sabor intenso para quienes lo prefieren sin crema.",
-    uso: "Disuelve un sobre en 150 ml de agua caliente.",
-    ingredientes: "Café instantáneo, azúcar y extracto de Ganoderma."
-  },
-  {
-    id: "zhi-mocha", cat: "cafes", nombre: "Zhi Mocha", sub: "Café y cacao",
-    precio: 78, presentacion: "Caja de 20 sobres × 21 g",
-    img: U("1517578239113-b03992dcdd25"),
-    desc: "La unión de café, cacao y crema con extracto de Ganoderma. Una taza dulce y reconfortante.",
-    uso: "Disuelve un sobre en 150 ml de agua caliente.",
-    ingredientes: "Café instantáneo, cacao, crema no láctea, azúcar y extracto de Ganoderma."
-  },
-  {
-    id: "cocozhi", cat: "bebidas", nombre: "Cocozhi", sub: "Bebida de cacao", tag: "Familiar", destacado: true,
-    precio: 72, presentacion: "Caja de 20 sobres × 20 g",
-    img: U("1542990253-0d0f5be5f0ed"),
-    desc: "Bebida de cacao con extracto de Ganoderma. Para el desayuno o la tarde, ideal para compartir en familia.",
-    uso: "Disuelve un sobre en 150 ml de agua caliente o leche.",
-    ingredientes: "Cacao en polvo, azúcar, crema no láctea y extracto de Ganoderma."
-  },
-  {
-    id: "morinzhi", cat: "bebidas", nombre: "Morinzhi", sub: "Bebida de noni",
-    precio: 85, presentacion: "Botella de 700 ml",
-    img: U("1762883469122-c15463bbce28"),
-    desc: "Bebida a base de jugo de noni con un toque frutal. Se toma fría, sola o diluida.",
-    uso: "Agita antes de servir. Refrigera una vez abierto.",
-    ingredientes: "Jugo de noni y jugos de frutas."
-  },
-  {
-    id: "spica-tea", cat: "bebidas", nombre: "Spica Tea", sub: "Infusión de hierbas",
-    precio: 45, presentacion: "Caja de 20 sobres",
-    img: U("1571934811356-5cc061b6821f"),
-    desc: "Infusión de hierbas aromáticas para tomar caliente o fría, a cualquier hora del día.",
-    uso: "Infusiona un sobre en una taza de agua caliente de 3 a 5 minutos.",
-    ingredientes: "Mezcla de hierbas aromáticas."
-  },
-  {
-    id: "reishi-gano", cat: "suplementos", nombre: "Reishi Gano (RG)", sub: "Cuerpo fructífero", tag: "Clásico", destacado: true,
-    precio: 180, presentacion: "Frasco de 90 cápsulas",
-    img: U("1630623081968-3d73bc9b39ff"),
-    desc: "Cápsulas de polvo de Ganoderma elaboradas a partir del cuerpo fructífero del hongo, cultivado por DXN.",
-    uso: "Sigue la recomendación de la etiqueta. Consulta a tu médico si estás en tratamiento.",
-    ingredientes: "Polvo de Ganoderma (cuerpo fructífero)."
-  },
-  {
-    id: "ganocelium", cat: "suplementos", nombre: "Ganocelium (GL)", sub: "Micelio de Ganoderma",
-    precio: 160, presentacion: "Frasco de 90 cápsulas",
-    img: U("1630623093155-4a30d25b1fbf"),
-    desc: "Cápsulas de micelio de Ganoderma. Junto al RG forman el dúo más conocido de DXN.",
-    uso: "Sigue la recomendación de la etiqueta. Consulta a tu médico si estás en tratamiento.",
-    ingredientes: "Polvo de micelio de Ganoderma."
-  },
-  {
-    id: "spirulina", cat: "suplementos", nombre: "Spirulina DXN", sub: "Tabletas",
-    precio: 65, presentacion: "Frasco de 120 tabletas",
-    img: U("1664956618403-175f565f18be"),
-    desc: "Tabletas de espirulina, una microalga cultivada en las granjas propias de DXN.",
-    uso: "Sigue la recomendación de la etiqueta.",
-    ingredientes: "Espirulina."
-  },
-  {
-    id: "pasta-dental-ganozhi", cat: "cuidado-personal", nombre: "Pasta dental Ganozhi", sub: "Sabor fresco",
-    precio: 30, presentacion: "Tubo de 150 g",
-    img: U("1787202742502-8c1ea05638a5"),
-    desc: "Pasta dental con extracto de Ganoderma y sabor fresco para toda la familia.",
-    uso: "Cepilla tus dientes después de cada comida.",
-    ingredientes: "Fórmula dental con extracto de Ganoderma."
-  },
-  {
-    id: "jabon-ganozhi", cat: "cuidado-personal", nombre: "Jabón Ganozhi", sub: "Jabón de tocador",
-    precio: 18, presentacion: "Barra de 80 g",
-    img: U("1584305574647-0cc949a2bb9f"),
-    desc: "Jabón de tocador con extracto de Ganoderma, de espuma suave para el uso diario.",
-    uso: "Aplica sobre la piel húmeda, forma espuma y enjuaga.",
-    ingredientes: "Base de jabón con extracto de Ganoderma."
-  },
-  {
-    id: "champu-ganozhi", cat: "cuidado-personal", nombre: "Champú Ganozhi", sub: "Uso diario",
-    precio: 45, presentacion: "Frasco de 250 ml",
-    img: U("1618840313409-66c0d92d6f26"),
-    desc: "Champú suave con extracto de Ganoderma para un cabello limpio cada día.",
-    uso: "Aplica sobre el cabello húmedo, masajea y enjuaga.",
-    ingredientes: "Fórmula de champú con extracto de Ganoderma."
-  },
-  {
-    id: "limpiador-facial", cat: "piel", nombre: "Limpiador facial", sub: "Gel suave", // POR CONFIRMAR: nombre real del producto DXN
-    precio: 55, presentacion: "Tubo de 100 ml",
-    img: U("1581182800629-7d90925ad072"),
-    desc: "Gel limpiador suave que retira impurezas sin resecar la piel.",
-    uso: "Aplica sobre el rostro húmedo, masajea y enjuaga. Mañana y noche.",
-    ingredientes: "Por confirmar."
-  },
-  {
-    id: "crema-hidratante", cat: "piel", nombre: "Crema hidratante", sub: "Rostro", tag: "Nuevo", destacado: true, // POR CONFIRMAR
-    precio: 70, presentacion: "Pote de 50 g",
-    img: U("1581182815808-b6eb627a8798"),
-    desc: "Crema ligera para hidratar el rostro por la mañana y por la noche.",
-    uso: "Aplica sobre el rostro limpio con movimientos ascendentes.",
-    ingredientes: "Por confirmar."
-  },
-  {
-    id: "locion-corporal", cat: "piel", nombre: "Loción corporal", sub: "Absorción rápida", // POR CONFIRMAR
-    precio: 50, presentacion: "Frasco de 250 ml",
-    img: U("1552046122-03184de85e08"),
-    desc: "Loción de rápida absorción para una piel suave todo el día.",
-    uso: "Aplica sobre la piel limpia y seca.",
-    ingredientes: "Por confirmar."
-  }
+  /* ---------- CAFÉS ---------- */
+  P("lingzhi-coffee-3-en-1", "cafes", "Lingzhi Coffee 3 en 1", 123, "Café con Ganoderma", "Bolsa de 20 sobres × 21 g",
+    "Todo lo que necesitas para una taza completa: café de granos seleccionados, crema y azúcar con extracto de Ganoderma. Sin colorantes, saborizantes ni preservantes artificiales.", { tag: "Más pedido", destacado: true }),
+  P("lingzhi-coffee-2-en-1", "cafes", "Lingzhi Coffee 2 en 1", 123, "Café negro con azúcar", "Caja de 20 sobres × 11 g",
+    "El clásico de siempre: café con azúcar y extracto de Ganoderma. Se disuelve fácil y deja una bebida aromática."),
+  P("zhi-mocha", "cafes", "Zhi Mocha", 149, "Café y cacao", "Bolsa de 20 sobres × 21 g",
+    "Café instantáneo de granos seleccionados, cacao en polvo y extracto de Ganoderma. Cremoso y dulce, delicioso caliente o con hielo."),
+  P("white-coffee-zhino", "cafes", "White Coffee Zhino", 156, "Capuchino instantáneo", "Bolsa de 12 sobres × 28 g",
+    "Un capuchino instantáneo denso y cremoso, a la vez ligero y espumoso, con un aroma que invita a la siguiente taza."),
+  P("vita-cafe", "cafes", "Vita Café", 156, "Café 6 en 1", "Bolsa de 20 sobres",
+    "Café 6 en 1 con ginseng, tongkat ali y extracto de Ganoderma. Sabor tradicional y aroma intenso; se disfruta caliente, frío o frappé."),
+  P("zhi-cafe-classic", "cafes", "Zhi Café Classic", 128, "Café suave", "Caja de 20 sobres × 20 g",
+    "La elección perfecta si te gusta un café de sabor suave y equilibrado, con extracto de Ganoderma."),
+  P("civattino-coffee", "cafes", "Civattino Coffee", 554, "Café premium", "Frasco de 200 g",
+    "El café más exclusivo de DXN, de sabor profundo y aroma intenso, para los verdaderos amantes del café."),
+  P("black-coffee", "cafes", "DXN Black Coffee", 114, "Café negro sin azúcar", "Bolsa de 20 sobres × 4,5 g",
+    "Café negro puro con extracto de Ganoderma, sin azúcar ni crema: el sabor auténtico del café."),
+  P("spirulina-coffee", "cafes", "Spirulina Coffee", 135, "Café con spirulina", "Caja de 20 sobres × 21 g",
+    "La unión del café instantáneo con la spirulina cultivada por DXN. Una forma distinta de empezar tu día."),
+  P("zhi-roasted-coffee", "cafes", "Zhi Roasted Coffee", 117, "Café tostado", "Caja de 30 sobres × 4 g",
+    "Mezcla de café tostado, café instantáneo y extracto de Ganoderma para una taza intensa y de aroma único."),
+  P("lions-mane-coffee", "cafes", "Lion's Mane Coffee", 123, "Café con melena de león", "Caja de 20 sobres × 21 g",
+    "Café premezclado con hongo melena de león (Lion's Mane), crema y azúcar. Fácil de preparar, caliente o frío."),
+  P("lions-mane-coffee-cup", "cafes", "Lion's Mane Coffee (vaso)", 12, "Listo para llevar", "Vaso individual",
+    "La versión individual del Lion's Mane Coffee, práctica para llevar y preparar donde estés.", { img: IMG("lions-mane-coffee") }),
+
+  /* ---------- LÍNEA OOTEA ---------- */
+  P("ootea-lingzhi-3-en-1-lite", "ootea", "Ootea Lingzhi Coffee Mix 3 en 1 Lite", 123, "Café y té oolong · menos azúcar", "Bolsa de 20 sobres × 21 g",
+    "Café y té oolong con Ganoderma en versión ligera, en sobres individuales listos para preparar."),
+  P("ootea-eu-cafe-mix", "ootea", "Ootea EU Café Mix", 134, "Café y té oolong", "Bolsa de 20 sobres × 21 g",
+    "Café de granos seleccionados con té oolong premium. Para sentirte fresco y activo durante el día."),
+  P("ootea-zhi-mocha-mix", "ootea", "Ootea Zhi Mocha Mix", 149, "Café, té y cacao", "Bolsa de 20 sobres × 21 g",
+    "Café, té oolong y cacao con Ganoderma: tres sabores en cada sorbo, en prácticos sobres individuales."),
+  P("ootea-vita-cafe-mix", "ootea", "Ootea Vita Café Mix", 156, "Café y té con ginseng", "Bolsa de 20 sobres × 21 g",
+    "Café con té oolong, Ganoderma, tongkat ali y ginseng, en sobres individuales para llevar a todas partes."),
+  P("ootea-cordyceps-coffee-mix", "ootea", "Ootea Cordyceps Coffee Mix 3 en 1", 123, "Café y té con cordyceps", "Bolsa de 20 sobres × 21 g",
+    "Café de calidad con té oolong premium y cordyceps, listo para empezar el día con energía."),
+  P("black-coffee-mix", "ootea", "Black Coffee Mix", 123, "Café negro y té oolong", "Bolsa de 20 sobres",
+    "Ootea Lingzhi Black Coffee Mix: café con té oolong y Ganoderma, sin azúcar añadida. Para los puristas del café."),
+  P("coffee-mix-3-en-1", "ootea", "Coffee Mix 3 en 1", 123, "Café y té oolong", "Bolsa de 20 sobres × 21 g",
+    "Ootea Lingzhi Coffee Mix 3 en 1: café, té oolong, crema y azúcar con Ganoderma en sobres individuales."),
+  P("coffee-mix-2-en-1", "ootea", "Coffee Mix 2 en 1", 155, "Café y té con azúcar", "Caja de 20 sobres × 11 g",
+    "Ootea Lingzhi Coffee Mix 2 en 1: café y té oolong con azúcar y Ganoderma, en sobres individuales."),
+
+  /* ---------- TÉS E INFUSIONES ---------- */
+  P("tea-latte", "tes", "Tea Latte", 156, "Té con leche", "Caja de sobres individuales",
+    "Té premium con crema no láctea y extracto de Ganoderma. Sabor intenso de té, menos amargo y muy cremoso."),
+  P("spica-tea", "tes", "Spica Tea", 123, "Infusión de hierbas", "Caja de 20 sobres × 5 g",
+    "Té aromático de sabor suave con Ganoderma, regaliz y otros ingredientes naturales. Para todas las edades."),
+  P("zhitea", "tes", "Zhitea", 138, "Té con Ganoderma", "Frasco de 100 g",
+    "Bebida de té instantáneo con Ganoderma, fácil de preparar y de sabor agradable."),
+  P("oocha", "tes", "DXN Oocha", 156, "Té oolong con leche", "Caja de 12 sobres × 30 g",
+    "Té oolong cremoso y poco amargo, con la fragancia inconfundible del oolong para empezar bien el día."),
+  P("lions-mane-oocha", "tes", "Lion's Mane Oocha", 149, "Té oolong con melena de león", "Caja de 12 sobres × 30 g",
+    "Té oolong premezclado con hongo melena de león, crema y azúcar. Caliente o frío."),
+  P("oolong-tea-powder", "tes", "Oolong Tea Powder", 87, "Té oolong en polvo", "Frasco de 30 g",
+    "Té oolong en polvo para beber o usar en recetas: batidos, yogur, postres y salteados."),
+  P("oozhi-tea-chico", "tes", "Oozhi Tea (presentación chica)", 59, "Té oolong con Ganoderma", "Presentación por confirmar",
+    "Té oolong de alta calidad mezclado con Ganoderma, sin preservantes ni aditivos. Sabor fresco, suave y dulce.", { img: IMG("oozhi-tea") }),
+  P("oozhi-tea-mediano", "tes", "Oozhi Tea (presentación mediana)", 73, "Té oolong con Ganoderma", "Presentación por confirmar",
+    "Té oolong de alta calidad mezclado con Ganoderma, sin preservantes ni aditivos. Sabor fresco, suave y dulce.", { img: IMG("oozhi-tea") }),
+  P("oozhi-tea-grande", "tes", "Oozhi Tea (presentación grande)", 137, "Té oolong con Ganoderma", "Presentación por confirmar",
+    "Té oolong de alta calidad mezclado con Ganoderma, sin preservantes ni aditivos. Sabor fresco, suave y dulce.", { img: IMG("oozhi-tea") }),
+  P("lions-mane-lemon-matcha", "tes", "Lion's Mane Lemon Matcha", 105, "Té con limón", "Caja de 20 sobres × 22 g",
+    "Mezcla de té negro y oolong con limón y hongo melena de león. Dulce y ácida, perfecta a cualquier hora."),
+  P("zhi-mint", "tes", "Zhi Mint", 264, "Pastillas de menta", "Empaque individual",
+    "Pastillas de menta suave con Ganoderma para un aliento fresco en cualquier momento. Fáciles de llevar."),
+
+  /* ---------- BEBIDAS Y CACAO ---------- */
+  P("cocozhi", "bebidas", "Cocozhi", 156, "Bebida de cacao", "Bolsa de 20 sobres × 32 g",
+    "Cacao fino con extracto de Ganoderma en polvo, listo para preparar. Un chocolate caliente para toda la familia.", { tag: "Familiar", destacado: true }),
+  P("lemonzhi", "bebidas", "Lemonzhi", 104, "Bebida de limón", "Bolsa de 20 sobres × 22 g",
+    "Refrescante bebida de limón en polvo, ideal para quitar la sed del primer al último sorbo."),
+  P("morinzhi", "bebidas", "Morinzhi", 131, "Jugo de noni y roselle", "Botella de 285 ml",
+    "Jugo de fruta elaborado con noni (Morinda citrifolia) y enriquecido con roselle, que suaviza su sabor."),
+  P("morinzyme", "bebidas", "Morinzyme", 131, "Bebida fermentada de noni", "Botella de 285 ml",
+    "Bebida fermentada a base de noni, para tomar a diario."),
+  P("apple-enzyme-drink", "bebidas", "Apple Enzyme Drink", 254, "Bebida de manzana fermentada", "Caja de 15 sobres × 50 ml",
+    "Bebida de enzimas de manzana en sobres individuales de 50 ml, lista para tomar."),
+  P("lions-mane-black-coffee-drink", "bebidas", "Lion's Mane Black Coffee Drink", 23, "Café listo para tomar", "Botella individual",
+    "Café negro con melena de león, listo para tomar.", { foto: false }),
+  P("lions-mane-coconut-latte", "bebidas", "Lion's Mane Coconut Latte Drink", 29, "Latte de coco listo para tomar", "Botella individual",
+    "Latte de coco con melena de león, listo para tomar.", { foto: false }),
+  P("chinese-cherry-sparkling", "bebidas", "Chinese Cherry Sparkling Drink", 23, "Bebida gasificada de cereza", "Botella individual",
+    "Bebida gasificada sabor cereza china.", { foto: false }),
+  P("apple-sparkling", "bebidas", "Apple Sparkling Drink", 21, "Bebida gasificada de manzana", "Botella individual",
+    "Bebida gasificada sabor manzana.", { foto: false }),
+
+  /* ---------- NUTRICIÓN Y DESPENSA ---------- */
+  P("spirulina-cereal", "nutricion", "Spirulina Cereal", 272, "Cereal con spirulina", "Bolsa de 30 sobres × 30 g",
+    "Cereal elaborado con granos de alta calidad y spirulina en polvo, práctico para el desayuno."),
+  P("cordyceps-cereal", "nutricion", "Cordyceps Cereal", 314, "Cereal sabor chocolate", "Caja de 20 sobres × 30 g",
+    "Cereal de avena y trigo con extracto de cordyceps y rico sabor a chocolate. Buena fuente de fibra."),
+  P("nutrizhi", "nutricion", "Nutrizhi", 203, "Bebida de soya y malta", "Caja de 20 sobres × 30 g",
+    "Bebida de soya y malta con extracto de micelio de Ganoderma. Cremosa, con sabor natural a soya y aroma a malta."),
+  P("mycoveggie", "nutricion", "Mycoveggie", 716, "Batido de fibra", "Envase",
+    "Batido alto en fibra con vegetales, hongos, spirulina, té verde, frutas, hierbas y especias."),
+  P("spirulina-buckwheat-noodle", "nutricion", "Spirulina Buckwheat Noodle", 42, "Fideos de trigo sarraceno", "Caja de 4 paquetes × 104 g",
+    "Fideos de trigo sarraceno con spirulina, sabor curry. Listos en minutos."),
+  P("goji-berries", "nutricion", "Goji Berries", 221, "Bayas de goji deshidratadas", "Empaque",
+    "Bayas de goji de la provincia de Ningxia (China), secadas sin preservantes ni colorantes. Para infusiones, comidas o como snack."),
+  P("jujube-fruits", "nutricion", "Jujube Fruits", 87, "Dátiles chinos deshidratados", "Empaque",
+    "Dátiles rojos (jujube) sin semilla, procesados con estricto control de calidad. Para infusiones, sopas o como snack."),
+  P("honey-with-lemon", "nutricion", "DXN Honey with Lemon", 128, "Miel con limón", "Frasco",
+    "Miel con limón, para endulzar tus bebidas o preparar una bebida caliente.", { foto: false }),
+  P("zhi-honey", "nutricion", "DXN Zhi Honey", 251, "Miel", "Frasco de 460 g",
+    "Miel versátil para endulzar, untar en el pan o usar en repostería y cocina."),
+  P("apple-fermented-jam", "nutricion", "Apple Fermented Jam", 96, "Mermelada de manzana", "Caja de 20 sobres × 15 g",
+    "Mermelada de manzanas frescas fermentadas de forma natural, en sobres individuales. Para untar o diluir en agua."),
+  P("multipurpose-seasoning", "nutricion", "Multipurpose Seasoning", 128, "Sazonador", "Frasco de 120 g",
+    "Sazonador multiuso para la preparación diaria de tus comidas."),
+  P("hong-t", "nutricion", "DXN Hong-T", 123, "Hierbas para sopa", "Caja de 5 paquetes × 18 g",
+    "Mezcla de hierbas Hong Tian Wu para preparar sopas caseras."),
+  P("sugar", "nutricion", "DXN Sugar", 18, "Azúcar en sobres", "Sobres individuales",
+    "Azúcar de caña granulada en porciones individuales, ideal para acompañar café o té."),
+  P("non-dairy-creamer", "nutricion", "Non Dairy Creamer", 30, "Crema no láctea", "Caja de 30 sobres × 5 g",
+    "Crema en polvo en porciones individuales para un café o té más cremoso."),
+
+  /* ---------- SPIRULINA Y ACEITES ---------- */
+  P("spirulina-120", "suplementos", "Spirulina 120 tabletas", 198, "Spirulina en tabletas", "Frasco de 120 tabletas × 250 mg",
+    "Tabletas de spirulina (Spirulina platensis) cultivada en las granjas propias de DXN.", { img: IMG("spirulina"), tag: "Clásico", destacado: true }),
+  P("spirulina-500", "suplementos", "Spirulina 500 tabletas", 717, "Spirulina en tabletas", "Frasco de 500 tabletas × 250 mg",
+    "La presentación grande de spirulina DXN, para toda la familia.", { img: IMG("spirulina") }),
+  P("vco-l", "suplementos", "VCO-L", 276, "Aceite de coco virgen", "Botella de 285 ml",
+    "Aceite de coco virgen de alta calidad con Ganoderma. También sirve para cocinar y hornear."),
+  P("vco-l-30", "suplementos", "VCO-L 30 ml", 45, "Aceite de coco virgen", "Botella de 30 ml",
+    "La presentación pequeña del VCO-L, práctica para llevar.", { img: IMG("vco-l") }),
+
+  /* ---------- CUIDADO DE LA PIEL (ALOE.V) ---------- */
+  P("aloev-cleansing-gel", "piel", "Aloe.V Cleansing Gel", 96, "Gel limpiador", "Tubo de 100 ml",
+    "Gel limpiador sin jabón con extracto de aloe vera. Limpia suavemente y deja la piel fresca."),
+  P("aloev-hydrating-toner", "piel", "Aloe.V Hydrating Toner", 96, "Tónico hidratante", "Botella de 100 ml",
+    "Tónico con aloe vera, hamamelis y aminoácidos. Completa la limpieza y deja la piel suave."),
+  P("aloev-aqua-gel", "piel", "Aloe.V Aqua Gel", 131, "Gel hidratante", "Envase",
+    "Hidratante ligero en gel con aloe vera que se absorbe rápido."),
+  P("aloev-nutricare-cream", "piel", "Aloe.V Nutricare Cream", 131, "Crema nutritiva", "Envase",
+    "Crema con aloe vera y extractos botánicos para mantener la piel hidratada.", { tag: "Piel", destacado: true }),
+  P("aloev-hand-body-lotion", "piel", "Aloe.V Hand & Body Lotion", 96, "Loción para manos y cuerpo", "Envase",
+    "Loción de manos y cuerpo con aloe vera para una piel suave todo el día."),
+  P("aloev-facial-scrub", "piel", "Aloe.V Facial Scrub", 114, "Exfoliante facial", "Envase",
+    "Exfoliante facial con aloe vera que retira impurezas y deja la piel renovada."),
+  P("aloev-hydrating-mask", "piel", "Aloe.V Hydrating Mask", 131, "Mascarilla hidratante", "Envase",
+    "Mascarilla hidratante con aloe vera para completar tu rutina."),
+
+  /* ---------- CUIDADO PERSONAL (GANOZHI) ---------- */
+  P("pasta-dental-ganozhi", "cuidado-personal", "Pasta dental Ganozhi", 68, "Pasta dental", "Tubo de 150 g",
+    "Pasta dental con extracto de Ganoderma y mentol, sin sacarina ni colorantes. Aliento fresco."),
+  P("shampoo-ganozhi", "cuidado-personal", "Shampoo Ganozhi", 110, "Champú", "Botella de 250 ml",
+    "Champú con extracto de Ganoderma y pH balanceado, apto para todo tipo de cabello."),
+  P("body-foam-ganozhi", "cuidado-personal", "Body Foam Ganozhi", 110, "Gel de baño", "Botella de 250 ml",
+    "Gel de baño suave con extracto de Ganoderma que limpia sin quitar los aceites naturales de la piel."),
+  P("aceite-masaje-gano", "cuidado-personal", "Aceite de masaje Gano", 87, "Aceite de masaje", "Botella de 75 ml",
+    "Aceite de masaje con Ganoderma para relajar el cuerpo."),
+  P("jabon-ganozhi", "cuidado-personal", "Jabón Ganozhi", 33, "Jabón de tocador", "Barra de 80 g",
+    "Jabón con extracto de Ganoderma y aceite de palma que limpia e hidrata. Para todo tipo de piel."),
+
+  /* ---------- HOGAR Y ACCESORIOS ---------- */
+  P("otg-mug", "hogar", "OTG Mug", 320, "Termo", "450 ml",
+    "Termo DXN para llevar tus bebidas a donde vayas. Capacidad de 450 ml."),
+  P("olla-presion", "hogar", "Olla a presión 4/6 L", 1359, "Juego de ollas", "1 × 4 L y 1 × 6 L",
+    "Juego de ollas a presión DXN para cocina eléctrica, a gas, vitrocerámica, inducción y halógena. Fácil de usar y limpiar."),
+  P("tea-infuser", "hogar", "Tea Infuser", 138, "Taza infusora", "200 ml",
+    "Taza de vidrio borosilicato con infusor de acero inoxidable, para preparar té en casa o en la oficina."),
+  P("kimono-dxn", "hogar", "Kimono DXN", 252, "Kimono bordado", "Talla por confirmar",
+    "Kimono azul oscuro con logo DXN bordado: chaqueta, pantalón y cinturón."),
+  P("energy-plus-water-system", "hogar", "Energy Plus Water System", 7844, "Sistema de agua", "Equipo",
+    "Sistema de filtración de agua con doble filtrado y tecnología de ultrafiltración, que suaviza el agua y reduce olores y sabores.")
 ];
 
 /* FOTOS DE HERNÁN
