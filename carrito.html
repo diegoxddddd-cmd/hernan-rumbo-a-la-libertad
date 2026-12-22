@@ -64,7 +64,7 @@
             <div class="cart-list">
               ${items.map(i => `
                 <div class="cart-item">
-                  <a href="producto.html?p=${i.id}"><img src="${i.img.replace("w=900", "w=300")}" alt="${esc(i.nombre)}" width="96" height="120"></a>
+                  <a href="producto.html?p=${i.id}">${prodImg(i, 'width="96" height="120"')}</a>
                   <div>
                     <h3><a href="producto.html?p=${i.id}">${esc(i.nombre)}</a></h3>
                     <div class="card__sub">${esc(i.sub)}</div>

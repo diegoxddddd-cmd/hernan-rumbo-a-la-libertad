@@ -49,7 +49,7 @@
       <div class="product">
         <div class="product__media">
           ${p.tag ? `<span class="chip">${esc(p.tag)}</span>` : ""}
-          <img src="${p.img.replace("w=900", "w=1400")}" alt="${esc(p.nombre)}" width="1120" height="1400">
+          ${prodImg(p, 'width="689" height="900"')}
         </div>
         <div>
           <p class="eyebrow">${cat.nombre}</p>
@@ -75,8 +75,9 @@
 
           <div class="spec">
             <details open><summary>Descripción</summary><div><p style="margin:0">${esc(p.desc)}</p></div></details>
-            <details><summary>Modo de uso</summary><div>${esc(p.uso)}</div></details>
-            <details><summary>Ingredientes</summary><div>${esc(p.ingredientes)}</div></details>
+            <details><summary>Presentación</summary><div>${esc(p.presentacion)}</div></details>
+            ${p.uso ? `<details><summary>Modo de uso</summary><div>${esc(p.uso)}</div></details>` : ""}
+            ${p.ingredientes ? `<details><summary>Ingredientes</summary><div>${esc(p.ingredientes)}</div></details>` : ""}
             <details><summary>Envíos y devoluciones</summary><div><ul><li>Recojo gratis en el Centro de Servicio DXN Sicuani, Jr. Comercio 212.</li><li>Contra entrega en Sicuani y Cusco.</li><li>Envíos a todo el Perú por agencia; costo según destino.</li><li>10 días hábiles para devolver productos sin abrir. <a href="legal.html#devoluciones" style="text-decoration:underline">Ver política</a>.</li></ul></div></details>
           </div>
           <p class="small" style="margin-top:24px">Los productos DXN no pretenden diagnosticar, tratar, curar ni prevenir enfermedades. Información de producto basada en <a href="https://www.dxn2u.com" target="_blank" rel="noopener" style="text-decoration:underline">dxn2u.com</a>.</p>
