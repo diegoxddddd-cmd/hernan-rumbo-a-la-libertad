@@ -18,9 +18,9 @@
   <main id="main">
     <section class="page-head" style="padding-bottom:40px">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><a href="tienda.html">Tienda</a><span>/</span><span>Carrito</span></nav>
-        <p class="eyebrow">Tu pedido</p>
-        <h1>Tu carrito. <em>Elige cómo pedir.</em></h1>
+        <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><a href="tienda.html">Tienda</a><span>/</span><span id="breadcrumb-current">Carrito</span></nav>
+        <p class="eyebrow" id="page-eyebrow">Tu pedido</p>
+        <h1 id="page-title">Tu carrito. <em>Elige cómo pedir.</em></h1>
       </div>
     </section>
 
@@ -35,8 +35,23 @@
   <script>
     (function () {
       const root = document.getElementById("cart-root");
-      let method = "contra";
+      const METHODS = {
+        contra: { titulo: "Pedido contra entrega", corto: "Contra entrega" },
+        eworld: { titulo: "Compra online en DXN eWorld", corto: "DXN eWorld" },
+        wa: { titulo: "Pedido por WhatsApp", corto: "Por WhatsApp" }
+      };
+      let method = sessionStorage.getItem("rumbo_method") || "";
+      if (!METHODS[method]) method = "";
       let lastOrder = null;
+      const isCheckout = () => location.hash === "#finalizar" && METHODS[method];
+      function setHead() {
+        document.getElementById("breadcrumb-current") && (document.getElementById("breadcrumb-current").textContent = isCheckout() ? "Finalizar compra" : "Carrito");
+        document.getElementById("page-eyebrow").textContent = isCheckout() ? "Paso 2 de 2 · Tus datos" : "Paso 1 de 2 · Tu pedido";
+        document.getElementById("page-title").innerHTML = isCheckout()
+          ? `Finalizar compra. <em>${esc(METHODS[method].corto)}.</em>`
+          : "Tu carrito. <em>Elige cómo pedir.</em>";
+        document.title = (isCheckout() ? "Finalizar compra" : "Carrito") + " — Rumbo a la Libertad";
+      }
 
       function itemsText(items) {
         return items.map(i => `• ${i.qty} × ${i.nombre} — ${money(i.subtotal)}`).join("\n");
@@ -53,11 +68,17 @@
       }
 
       function render() {
+        setHead();
         const items = Cart.detailed();
         if (!items.length) { if (!lastOrder) empty(); return; }
+        if (isCheckout()) renderCheckout(items); else renderCart(items);
+        bindFallbacks(root);
+      }
+
+      /* ---------- PASO 1: carrito + elegir cómo pedir ---------- */
+      function renderCart(items) {
         const total = Cart.total();
         const zonas = SITE.contraEntrega.join(" y ");
-
         root.innerHTML = `
         <div class="checkout">
           <div>
@@ -95,15 +116,35 @@
             <fieldset class="methods">
               <legend>¿Cómo quieres pedir?</legend>
               <label class="method"><input type="radio" name="m" value="contra" ${method === "contra" ? "checked" : ""}><span class="method__dot" aria-hidden="true"></span>
-                <span><strong>Pedido contra entrega</strong><span>Llena tus datos y paga cuando recibes. Sin pago en la web.</span><span class="tag">${esc(zonas)}</span></span></label>
+                <span><strong>${METHODS.contra.titulo}</strong><span>Llenas tus datos y pagas cuando recibes. Sin pago en la web.</span><span class="tag">${esc(zonas)}</span></span></label>
               <label class="method"><input type="radio" name="m" value="eworld" ${method === "eworld" ? "checked" : ""}><span class="method__dot" aria-hidden="true"></span>
-                <span><strong>Compra online en DXN eWorld</strong><span>Transferencia bancaria y envío a domicilio por DXN.</span><span class="tag">Requiere registro de miembro</span></span></label>
+                <span><strong>${METHODS.eworld.titulo}</strong><span>Transferencia bancaria y envío a domicilio por DXN.</span><span class="tag">Requiere registro de miembro</span></span></label>
               <label class="method"><input type="radio" name="m" value="wa" ${method === "wa" ? "checked" : ""}><span class="method__dot" aria-hidden="true"></span>
-                <span><strong>Pedido por WhatsApp</strong><span>Enviamos tu carrito a Hernán y coordinan pago y entrega.</span><span class="tag">Yape · Plin · Transferencia</span></span></label>
+                <span><strong>${METHODS.wa.titulo}</strong><span>Enviamos tu carrito a Hernán y coordinan pago y entrega.</span><span class="tag">Yape · Plin · Transferencia</span></span></label>
             </fieldset>
 
-            <!-- 1. Contra entrega -->
-            <div class="panel ${method === "contra" ? "is-active" : ""}" data-panel="contra">
+            <button class="btn btn-solid btn-block" type="button" id="go-checkout" ${method ? "" : "disabled"}>Finalizar compra · ${money(total)}</button>
+            <p class="small" id="go-hint" style="margin:12px 0 0;text-align:center">${method ? "En el siguiente paso completas tus datos." : "Elige primero cómo quieres pedir."}</p>
+          </aside>
+        </div>`;
+
+        root.querySelectorAll('input[name="m"]').forEach(r => r.addEventListener("change", () => {
+          method = r.value;
+          sessionStorage.setItem("rumbo_method", method);
+          document.getElementById("go-checkout").disabled = false;
+          document.getElementById("go-hint").textContent = "En el siguiente paso completas tus datos.";
+        }));
+        document.getElementById("go-checkout").addEventListener("click", () => {
+          if (!method) return;
+          location.hash = "finalizar";
+        });
+      }
+
+      /* ---------- PASO 2: datos según el método elegido ---------- */
+      function renderCheckout(items) {
+        const total = Cart.total();
+        let panel = "";
+        if (method === "contra") panel = `
               <form class="form" id="cod-form" novalidate>
                 <input type="hidden" name="tipo" value="pedido">
                 <div class="hp" aria-hidden="true"><label>No llenar <input name="web" tabindex="-1" autocomplete="off"></label></div>
@@ -122,52 +163,66 @@
                 <label class="check"><input type="checkbox" name="acepto" required> <span>Acepto los <a href="legal.html#terminos">términos</a> y la <a href="legal.html#privacidad">política de privacidad</a>.</span></label>
                 <div class="form-status" role="status" aria-live="polite"></div>
                 <button class="btn btn-solid btn-block" type="submit">Confirmar pedido · ${money(total)}</button>
-                <p class="small" style="margin:0">¿Vives en otra ciudad? Elige «Pedido por WhatsApp» y coordinamos el envío por agencia.</p>
-              </form>
-            </div>
-
-            <!-- 2. eWorld -->
-            <div class="panel ${method === "eworld" ? "is-active" : ""}" data-panel="eworld">
-              ${eworldInfo()}
-            </div>
-
-            <!-- 3. WhatsApp -->
-            <div class="panel ${method === "wa" ? "is-active" : ""}" data-panel="wa">
+                <p class="small" style="margin:0">Pagas ${money(total)} en efectivo al recibir. ¿Vives en otra ciudad? <a href="#" data-change>Cambia a «Pedido por WhatsApp»</a> y coordinamos el envío por agencia.</p>
+              </form>`;
+        else if (method === "eworld") panel = eworldInfo();
+        else panel = `
               <div class="field"><label for="w-nombre">Tu nombre (opcional)</label><input id="w-nombre" autocomplete="name"></div>
               <div class="field" style="margin-top:14px"><label for="w-ciudad">Ciudad (opcional)</label><input id="w-ciudad" placeholder="Ej.: Sicuani, Cusco, Arequipa…"></div>
               <a class="btn btn-solid btn-block" id="wa-send" target="_blank" rel="noopener" style="margin-top:18px">${ICON.wa} Enviar pedido por WhatsApp</a>
-              <p class="small" style="margin:14px 0 0">Se abrirá WhatsApp con tu pedido ya escrito para ${esc(SITE.lider)}.</p>
+              <p class="small" style="margin:14px 0 0">Se abrirá WhatsApp con tu pedido ya escrito para ${esc(SITE.lider)}.</p>`;
+
+        root.innerHTML = `
+        <div class="checkout">
+          <div>
+            <div class="chosen">
+              <div><span class="label">Forma de pedido</span><strong>${esc(METHODS[method].titulo)}</strong></div>
+              <a href="#" class="chosen__change" data-change>Cambiar</a>
             </div>
+            <div class="panel is-active" data-panel="${method}">${panel}</div>
+            <div class="btn-row"><a class="btn" href="#" data-back>← Volver al carrito</a></div>
+          </div>
+
+          <aside class="summary" aria-labelledby="sum-title">
+            <h2 id="sum-title" class="h3">Tu pedido</h2>
+            <ul class="mini-list">
+              ${items.map(i => `<li><span>${i.qty} × ${esc(i.nombre)}</span><span>${money(i.subtotal)}</span></li>`).join("")}
+            </ul>
+            <div class="summary__row"><span>Envío</span><span class="muted">Se coordina según destino</span></div>
+            <div class="summary__row total"><span>Total</span><strong>${money(total)}</strong></div>
+            <a href="#" class="small" data-back style="display:inline-block;margin-top:10px">Editar carrito</a>
           </aside>
         </div>`;
 
-        bindPanels(items, total);
-        bindFallbacks(root);
-      }
-
-      function bindPanels(items, total) {
-        root.querySelectorAll('input[name="m"]').forEach(r => r.addEventListener("change", () => {
-          method = r.value;
-          root.querySelectorAll("[data-panel]").forEach(p => p.classList.toggle("is-active", p.dataset.panel === method));
+        root.querySelectorAll("[data-back], [data-change]").forEach(a => a.addEventListener("click", e => {
+          e.preventDefault();
+          if (a.hasAttribute("data-change") && a.textContent.includes("WhatsApp")) { method = "wa"; sessionStorage.setItem("rumbo_method", "wa"); render(); return; }
+          history.replaceState(null, "", location.pathname + location.search);
+          render();
+          window.scrollTo({ top: 0 });
         }));
 
-        const waBtn = document.getElementById("wa-send");
-        const wn = document.getElementById("w-nombre"), wc = document.getElementById("w-ciudad");
-        const setWa = () => {
-          const who = wn.value.trim() ? `Soy ${wn.value.trim()}` + (wc.value.trim() ? ` de ${wc.value.trim()}` : "") + ". " : "";
-          waBtn.href = waLink(`Hola Hernán, ${who}quiero hacer este pedido:\n${itemsText(items)}\nTotal: ${money(total)}\n¿Me confirmas disponibilidad y forma de pago?`);
-        };
-        wn.addEventListener("input", setWa); wc.addEventListener("input", setWa); setWa();
+        if (method === "wa") {
+          const waBtn = document.getElementById("wa-send");
+          const wn = document.getElementById("w-nombre"), wc = document.getElementById("w-ciudad");
+          const setWa = () => {
+            const who = wn.value.trim() ? `Soy ${wn.value.trim()}` + (wc.value.trim() ? ` de ${wc.value.trim()}` : "") + ". " : "";
+            waBtn.href = waLink(`Hola Hernán, ${who}quiero hacer este pedido:\n${itemsText(items)}\nTotal: ${money(total)}\n¿Me confirmas disponibilidad y forma de pago?`);
+          };
+          wn.addEventListener("input", setWa); wc.addEventListener("input", setWa); setWa();
+        }
 
-        bindForm(document.getElementById("cod-form"), {
-          extra: () => ({ items: items.map(i => ({ id: i.id, nombre: i.nombre, qty: i.qty, subtotal: i.subtotal })), total }),
-          waText: d => `Hola Hernán, quiero hacer un pedido CONTRA ENTREGA:\n${itemsText(items)}\nTotal: ${money(total)}\n\nNombre: ${d.nombre}\nDNI: ${d.dni}\nCelular: ${d.telefono}\nCiudad: ${d.ciudad}\nDirección: ${d.direccion}${d.referencia ? "\nReferencia: " + d.referencia : ""}`,
-          onSuccess: (r, d) => {
-            lastOrder = { folio: r.folio, nombre: d.nombre, total, items };
-            Cart.clear();
-            confirmation();
-          }
-        });
+        if (method === "contra") {
+          bindForm(document.getElementById("cod-form"), {
+            extra: () => ({ items: items.map(i => ({ id: i.id, nombre: i.nombre, qty: i.qty, subtotal: i.subtotal })), total }),
+            waText: d => `Hola Hernán, quiero hacer un pedido CONTRA ENTREGA:\n${itemsText(items)}\nTotal: ${money(total)}\n\nNombre: ${d.nombre}\nDNI: ${d.dni}\nCelular: ${d.telefono}\nCiudad: ${d.ciudad}\nDirección: ${d.direccion}${d.referencia ? "\nReferencia: " + d.referencia : ""}`,
+            onSuccess: (r, d) => {
+              lastOrder = { folio: r.folio, nombre: d.nombre, total, items };
+              Cart.clear();
+              confirmation();
+            }
+          });
+        }
       }
 
       function confirmation() {
@@ -197,6 +252,7 @@
         if (qi) Cart.set(qi.dataset.qi, Math.max(0, parseInt(qi.value, 10) || 0));
       });
       document.addEventListener("cart:change", () => { if (!lastOrder) render(); });
+      addEventListener("hashchange", () => { if (!lastOrder) { render(); window.scrollTo({ top: 0 }); } });
       render();
     })();
   </script>

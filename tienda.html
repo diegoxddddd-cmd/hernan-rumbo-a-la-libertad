@@ -26,7 +26,13 @@
     </section>
 
     <section class="container" style="padding-bottom:var(--section)">
-      <div class="filters" role="group" aria-label="Filtrar por categoría" id="filters"></div>
+      <div class="filters-wrap">
+        <div class="filters" role="group" aria-label="Filtrar por categoría" id="filters"></div>
+        <div class="filters-hint" aria-hidden="true">
+          <span class="filters-hint__text">Desliza para ver más categorías <b>→</b></span>
+          <div class="filters-hint__track"><i id="filters-thumb"></i></div>
+        </div>
+      </div>
       <div class="grid grid-3" id="products"></div>
       <p class="notice" style="margin-top:56px"><span>Precios en soles (S/), según la lista oficial de DXN Perú. Los productos DXN no sustituyen un tratamiento médico.</span></p>
     </section>
@@ -66,6 +72,22 @@
         render();
       });
       render();
+
+      // Barra de desplazamiento siempre visible (móvil)
+      const thumb = document.getElementById("filters-thumb");
+      function syncThumb() {
+        const max = filters.scrollWidth - filters.clientWidth;
+        const ratio = filters.clientWidth / filters.scrollWidth;
+        thumb.style.width = Math.max(ratio * 100, 12) + "%";
+        thumb.style.left = (max > 0 ? (filters.scrollLeft / max) * (100 - Math.max(ratio * 100, 12)) : 0) + "%";
+        filters.parentElement.classList.toggle("is-end", max <= 0 || filters.scrollLeft >= max - 4);
+        filters.parentElement.classList.toggle("no-scroll", max <= 0);
+      }
+      filters.addEventListener("scroll", syncThumb, { passive: true });
+      addEventListener("resize", syncThumb);
+      syncThumb();
+      const active = filters.querySelector('[aria-pressed="true"]');
+      if (active && active.dataset.cat !== "todos") { active.scrollIntoView({ inline: "center", block: "nearest" }); syncThumb(); }
     })();
   </script>
 </body>

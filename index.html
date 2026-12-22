@@ -182,7 +182,7 @@
           <div>
             <p class="eyebrow">Momentos del camino</p>
             <h2 id="gal-title">Un camino que se recorre <em>en equipo.</em></h2>
-            <p class="lead">De Sicuani a Kuala Lumpur y Aruba: viajes, campamentos y reconocimientos junto a la familia DXN.</p>
+            <p class="lead">De Sicuani a Kuala Lumpur: viajes, campamentos y reconocimientos junto a la familia DXN.</p>
           </div>
           <a class="btn" data-fb target="_blank" rel="noopener">Ver en Facebook</a>
         </div>
@@ -243,7 +243,14 @@
       document.querySelectorAll('[data-site="horario"]').forEach(e => e.textContent = S.tienda.horario);
       document.querySelectorAll('[data-fb]').forEach(e => e.href = S.redes.facebook);
 
-      document.getElementById("hero-media").innerHTML = photo("hero", "", 'fetchpriority="high"');
+      const heroMedia = document.getElementById("hero-media");
+      heroMedia.classList.add("hero__media--duo");
+      heroMedia.parentElement.classList.add("hero--duo");
+      heroMedia.innerHTML = photo("hero", "duo-b", 'fetchpriority="high"');
+      const badge = document.querySelector(".hero__badge");
+      const card = `<figure class="hero__card">${photo("reconocimiento", "", 'fetchpriority="high"')}<figcaption><span class="label">Rango DXN</span><p>${esc(S.rango)}</p></figcaption></figure>`;
+      badge.remove();
+      heroMedia.parentElement.insertAdjacentHTML("beforeend", card);
       document.getElementById("leader-media").insertAdjacentHTML("afterbegin", photo("retrato", "", 'loading="lazy"'));
 
       const fav = PRODUCTOS.filter(p => p.destacado).slice(0, 4);
@@ -262,7 +269,7 @@
       document.getElementById("map-link").href = S.tienda.mapaLink;
       document.getElementById("store-map").innerHTML = `<iframe src="${S.tienda.mapa}" title="Mapa: ${S.tienda.direccion}, ${S.tienda.ciudad}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
 
-      const g = [["kualaLumpur", "g-a", "Kuala Lumpur, Malasia"], ["aruba", "g-b", "Aruba 2026"], ["campamento", "g-c", "Campamento Sicuani"], ["reconocimiento", "g-d", "Reconocimientos"], ["equipo", "g-e", "El equipo"]];
+      const g = [["kualaLumpur", "g-a", "Kuala Lumpur, Malasia"], ["cusco", "g-b", "Q'eswachaka, Cusco"], ["campamento", "g-c", "Campamento Sicuani"], ["reconocimiento", "g-d", "Reconocimientos"], ["equipo", "g-e", "El equipo"]];
       document.getElementById("gallery").innerHTML = g.map(([k, cls, cap]) => `<figure class="${cls}">${photo(k, "", 'loading="lazy"')}<figcaption>${cap}</figcaption></figure>`).join("");
     })();
   </script>

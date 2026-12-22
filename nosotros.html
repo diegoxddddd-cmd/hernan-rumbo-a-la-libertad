@@ -59,7 +59,6 @@
         <div class="timeline reveal">
           <div class="tl"><span class="tl__year">2016</span><div><h3>Primeros pasos en DXN</h3><p>Conoce los productos con Ganoderma y decide compartirlos con su familia y su comunidad.</p></div></div>
           <div class="tl"><span class="tl__year">2023</span><div><h3>Kuala Lumpur, Malasia</h3><p>Viaja a la tierra de origen de DXN junto a líderes de todo el mundo.</p></div></div>
-          <div class="tl"><span class="tl__year">2026</span><div><h3>Viaje de incentivo a Aruba</h3><p>Reconocimiento internacional por el crecimiento de su equipo.</p></div></div>
           <div class="tl"><span class="tl__year">Hoy</span><div><h3>Centro de Servicio DXN Sicuani</h3><p>Lidera la tienda del Jr. Comercio 212 y organiza campamentos y capacitaciones para su equipo.</p></div></div>
         </div>
       </div>
@@ -141,7 +140,7 @@
           <div class="member__media"><img src="${m.foto}" alt="${esc(m.nombre)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'member__initials',textContent:'${initials}'}))"></div>
           <h3>${esc(m.nombre)}</h3><p>${esc(m.cargo)}</p></article>`;
       }).join("");
-      const g = [["aruba", "g-a", "Aruba 2026"], ["kualaLumpur", "g-b", "Kuala Lumpur"], ["campamento", "g-c", "Campamento Sicuani"], ["equipo", "g-d", "El equipo"], ["reconocimiento", "g-e", "Reconocimientos"]];
+      const g = [["cusco", "g-a", "Q'eswachaka, Cusco"], ["kualaLumpur", "g-b", "Kuala Lumpur"], ["campamento", "g-c", "Campamento Sicuani"], ["equipo", "g-d", "El equipo"], ["reconocimiento", "g-e", "Reconocimientos"]];
       document.getElementById("gallery").innerHTML = g.map(([k, cls, cap]) => `<figure class="${cls}">${photo(k, "", 'loading="lazy"')}<figcaption>${cap}</figcaption></figure>`).join("");
     })();
   </script>
