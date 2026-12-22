@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libro de Reclamaciones — Rumbo a la Libertad</title>
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='50%25' y='58%25' font-family='Georgia' font-style='italic' font-size='40' fill='%23fff' text-anchor='middle' dominant-baseline='middle'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><span>Libro de Reclamaciones</span></nav>
+        <p class="eyebrow">Libro de Reclamaciones virtual</p>
+        <h1>Libro de <em>Reclamaciones.</em></h1>
+        <p class="lead">Conforme al Código de Protección y Defensa del Consumidor (Ley N.º 29571). Responderemos en un plazo máximo de 15 días hábiles.</p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:var(--section)">
+      <div class="split">
+        <aside class="reveal">
+          <div class="summary" style="position:static">
+            <p class="label">Proveedor</p>
+            <p style="margin:8px 0 0;font-size:16px"><strong>Hernán Quispe Supo</strong> — Rumbo a la Libertad</p>
+            <p class="small" style="margin:6px 0 0">DNI / RUC: <span class="pending">por confirmar</span><br>Jr. Comercio 212, Sicuani, Canchis, Cusco<br>hernanqs98@gmail.com</p>
+            <div style="margin-top:24px" class="small">
+              <p><strong style="color:var(--ink)">Reclamo:</strong> disconformidad relacionada con los productos o servicios.</p>
+              <p><strong style="color:var(--ink)">Queja:</strong> disconformidad no relacionada con los productos o servicios, o malestar respecto a la atención al público.</p>
+              <p>La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+            </div>
+          </div>
+        </aside>
+
+        <form class="form reveal" id="claim-form" novalidate>
+          <input type="hidden" name="tipo" value="reclamo">
+          <div class="hp" aria-hidden="true"><label>No llenar <input name="web" tabindex="-1" autocomplete="off"></label></div>
+
+          <fieldset>
+            <legend>1. Datos del consumidor</legend>
+            <div class="field"><label for="r-nombre">Nombre completo <span class="req">*</span></label><input id="r-nombre" name="nombre" required autocomplete="name"></div>
+            <div class="form-row">
+              <div class="field"><label for="r-doc">Tipo de documento</label><select id="r-doc" name="doc_tipo"><option>DNI</option><option>CE</option><option>Pasaporte</option><option>RUC</option></select></div>
+              <div class="field"><label for="r-dni">N.º de documento <span class="req">*</span></label><input id="r-dni" name="dni" required></div>
+            </div>
+            <div class="field"><label for="r-dom">Domicilio <span class="req">*</span></label><input id="r-dom" name="domicilio" required autocomplete="street-address"></div>
+            <div class="form-row">
+              <div class="field"><label for="r-tel">Teléfono <span class="req">*</span></label><input id="r-tel" name="telefono" required inputmode="tel"></div>
+              <div class="field"><label for="r-mail">Correo <span class="req">*</span></label><input id="r-mail" name="correo" type="email" required autocomplete="email"></div>
+            </div>
+            <div class="radio-row" role="radiogroup" aria-label="¿Eres menor de edad?">
+              <span class="small">¿Eres menor de edad?</span>
+              <label><input type="radio" name="menor" value="No" checked> No</label>
+              <label><input type="radio" name="menor" value="Sí"> Sí</label>
+            </div>
+            <div class="field"><label for="r-apo">Padre, madre o apoderado (si eres menor de edad)</label><input id="r-apo" name="apoderado"></div>
+          </fieldset>
+
+          <fieldset style="margin-top:16px">
+            <legend>2. Bien contratado</legend>
+            <div class="radio-row">
+              <label><input type="radio" name="bien" value="Producto" checked> Producto</label>
+              <label><input type="radio" name="bien" value="Servicio"> Servicio</label>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="r-monto">Monto reclamado (S/)</label><input id="r-monto" name="monto" inputmode="decimal"></div>
+              <div class="field"><label for="r-desc">Producto o servicio <span class="req">*</span></label><input id="r-desc" name="descripcion" required></div>
+            </div>
+          </fieldset>
+
+          <fieldset style="margin-top:16px">
+            <legend>3. Detalle de la reclamación</legend>
+            <div class="radio-row">
+              <label><input type="radio" name="reclamo_tipo" value="Reclamo" checked> Reclamo</label>
+              <label><input type="radio" name="reclamo_tipo" value="Queja"> Queja</label>
+            </div>
+            <div class="field"><label for="r-det">Detalle <span class="req">*</span></label><textarea id="r-det" name="detalle" required></textarea></div>
+            <div class="field"><label for="r-ped">Pedido del consumidor <span class="req">*</span></label><textarea id="r-ped" name="pedido" required style="min-height:90px"></textarea></div>
+          </fieldset>
+
+          <label class="check"><input type="checkbox" name="acepto" required> <span>Declaro que los datos son verdaderos y acepto la <a href="legal.html#privacidad">política de privacidad</a>.</span></label>
+          <div class="form-status" role="status" aria-live="polite"></div>
+          <button class="btn btn-solid" type="submit">Enviar hoja de reclamación</button>
+          <p class="small" style="margin:0">Recibirás una copia con tu número de hoja en el correo indicado.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/forms.js"></script>
+  <script>
+    bindForm(document.getElementById("claim-form"), {
+      ok: "Tu hoja de reclamación fue registrada. Te enviamos una copia por correo y responderemos en un máximo de 15 días hábiles.",
+      onSuccess: (r) => {
+        const s = document.querySelector("#claim-form .form-status");
+        if (r && r.folio) s.textContent += " Número de hoja: " + r.folio + ".";
+      },
+      waText: d => `Hola, quiero registrar un ${d.reclamo_tipo} en el Libro de Reclamaciones.\nNombre: ${d.nombre}\nDocumento: ${d.doc_tipo} ${d.dni}\nDetalle: ${d.detalle}\nPedido: ${d.pedido}`
+    });
+  </script>
+</body>
+</html>

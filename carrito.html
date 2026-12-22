@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito — Rumbo a la Libertad</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='50%25' y='58%25' font-family='Georgia' font-style='italic' font-size='40' fill='%23fff' text-anchor='middle' dominant-baseline='middle'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head" style="padding-bottom:40px">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><a href="tienda.html">Tienda</a><span>/</span><span>Carrito</span></nav>
+        <p class="eyebrow">Tu pedido</p>
+        <h1>Tu carrito. <em>Elige cómo pedir.</em></h1>
+      </div>
+    </section>
+
+    <div class="container" id="cart-root"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/forms.js"></script>
+  <script>
+    (function () {
+      const root = document.getElementById("cart-root");
+      let method = "contra";
+      let lastOrder = null;
+
+      function itemsText(items) {
+        return items.map(i => `• ${i.qty} × ${i.nombre} — ${money(i.subtotal)}`).join("\n");
+      }
+
+      function empty() {
+        root.innerHTML = `
+          <div class="done" style="padding-bottom:var(--section)">
+            <div class="done__icon" aria-hidden="true">✳</div>
+            <h2>Tu carrito está <em>vacío.</em></h2>
+            <p class="lead" style="margin:18px auto 0">Explora la tienda y añade los productos que quieras pedir.</p>
+            <div class="btn-row" style="justify-content:center"><a class="btn btn-solid" href="tienda.html">Ir a la tienda</a></div>
+          </div>`;
+      }
+
+      function render() {
+        const items = Cart.detailed();
+        if (!items.length) { if (!lastOrder) empty(); return; }
+        const total = Cart.total();
+        const zonas = SITE.contraEntrega.join(" y ");
+
+        root.innerHTML = `
+        <div class="checkout">
+          <div>
+            <div class="cart-list">
+              ${items.map(i => `
+                <div class="cart-item">
+                  <a href="producto.html?p=${i.id}"><img src="${i.img.replace("w=900", "w=300")}" alt="${esc(i.nombre)}" width="96" height="120"></a>
+                  <div>
+                    <h3><a href="producto.html?p=${i.id}">${esc(i.nombre)}</a></h3>
+                    <div class="card__sub">${esc(i.sub)}</div>
+                    <p class="small" style="margin:6px 0 0">${money(i.precio)} · ${esc(i.presentacion)}</p>
+                  </div>
+                  <div class="cart-item__side">
+                    <div class="qty" aria-label="Cantidad de ${esc(i.nombre)}">
+                      <button type="button" data-q="${i.id}" data-d="-1" aria-label="Quitar uno">−</button>
+                      <input type="number" min="1" max="99" value="${i.qty}" data-qi="${i.id}" aria-label="Cantidad">
+                      <button type="button" data-q="${i.id}" data-d="1" aria-label="Añadir uno">+</button>
+                    </div>
+                    <strong>${money(i.subtotal)}</strong>
+                    <button class="remove" type="button" data-rm="${i.id}">Quitar</button>
+                  </div>
+                </div>`).join("")}
+            </div>
+            <div class="btn-row"><a class="btn" href="tienda.html">Seguir comprando</a></div>
+          </div>
+
+          <aside class="summary" aria-labelledby="sum-title">
+            <h2 id="sum-title" class="h3">Resumen</h2>
+            <div style="margin-top:18px">
+              <div class="summary__row"><span>Productos (${Cart.count()})</span><span>${money(total)}</span></div>
+              <div class="summary__row"><span>Envío</span><span class="muted">Se coordina según destino</span></div>
+              <div class="summary__row total"><span>Total</span><strong>${money(total)}</strong></div>
+            </div>
+
+            <fieldset class="methods">
+              <legend>¿Cómo quieres pedir?</legend>
+              <label class="method"><input type="radio" name="m" value="contra" ${method === "contra" ? "checked" : ""}><span class="method__dot" aria-hidden="true"></span>
+                <span><strong>Pedido contra entrega</strong><span>Llena tus datos y paga cuando recibes. Sin pago en la web.</span><span class="tag">${esc(zonas)}</span></span></label>
+              <label class="method"><input type="radio" name="m" value="eworld" ${method === "eworld" ? "checked" : ""}><span class="method__dot" aria-hidden="true"></span>
+                <span><strong>Compra online en DXN eWorld</strong><span>Transferencia bancaria y envío a domicilio por DXN.</span><span class="tag">Requiere registro de miembro</span></span></label>
+              <label class="method"><input type="radio" name="m" value="wa" ${method === "wa" ? "checked" : ""}><span class="method__dot" aria-hidden="true"></span>
+                <span><strong>Pedido por WhatsApp</strong><span>Enviamos tu carrito a Hernán y coordinan pago y entrega.</span><span class="tag">Yape · Plin · Transferencia</span></span></label>
+            </fieldset>
+
+            <!-- 1. Contra entrega -->
+            <div class="panel ${method === "contra" ? "is-active" : ""}" data-panel="contra">
+              <form class="form" id="cod-form" novalidate>
+                <input type="hidden" name="tipo" value="pedido">
+                <div class="hp" aria-hidden="true"><label>No llenar <input name="web" tabindex="-1" autocomplete="off"></label></div>
+                <div class="field"><label for="o-nombre">Nombre completo <span class="req">*</span></label><input id="o-nombre" name="nombre" required autocomplete="name"></div>
+                <div class="form-row">
+                  <div class="field"><label for="o-dni">DNI <span class="req">*</span></label><input id="o-dni" name="dni" required inputmode="numeric" maxlength="12"></div>
+                  <div class="field"><label for="o-tel">Celular <span class="req">*</span></label><input id="o-tel" name="telefono" required inputmode="tel" autocomplete="tel"></div>
+                </div>
+                <div class="field"><label for="o-mail">Correo (para tu confirmación)</label><input id="o-mail" name="correo" type="email" autocomplete="email"></div>
+                <div class="field"><label for="o-ciudad">Ciudad <span class="req">*</span></label>
+                  <select id="o-ciudad" name="ciudad" required>${SITE.contraEntrega.map(z => `<option>${esc(z)}</option>`).join("")}<option value="Recojo en tienda Sicuani">Recojo en tienda (Sicuani)</option></select>
+                </div>
+                <div class="field"><label for="o-dir">Dirección de entrega <span class="req">*</span></label><input id="o-dir" name="direccion" required autocomplete="street-address"></div>
+                <div class="field"><label for="o-ref">Referencia</label><input id="o-ref" name="referencia" placeholder="Ej.: frente al mercado, puerta verde"></div>
+                <div class="field"><label for="o-notas">Notas para el pedido</label><textarea id="o-notas" name="notas" style="min-height:80px"></textarea></div>
+                <label class="check"><input type="checkbox" name="acepto" required> <span>Acepto los <a href="legal.html#terminos">términos</a> y la <a href="legal.html#privacidad">política de privacidad</a>.</span></label>
+                <div class="form-status" role="status" aria-live="polite"></div>
+                <button class="btn btn-solid btn-block" type="submit">Confirmar pedido · ${money(total)}</button>
+                <p class="small" style="margin:0">¿Vives en otra ciudad? Elige «Pedido por WhatsApp» y coordinamos el envío por agencia.</p>
+              </form>
+            </div>
+
+            <!-- 2. eWorld -->
+            <div class="panel ${method === "eworld" ? "is-active" : ""}" data-panel="eworld">
+              ${eworldInfo()}
+            </div>
+
+            <!-- 3. WhatsApp -->
+            <div class="panel ${method === "wa" ? "is-active" : ""}" data-panel="wa">
+              <div class="field"><label for="w-nombre">Tu nombre (opcional)</label><input id="w-nombre" autocomplete="name"></div>
+              <div class="field" style="margin-top:14px"><label for="w-ciudad">Ciudad (opcional)</label><input id="w-ciudad" placeholder="Ej.: Sicuani, Cusco, Arequipa…"></div>
+              <a class="btn btn-solid btn-block" id="wa-send" target="_blank" rel="noopener" style="margin-top:18px">${ICON.wa} Enviar pedido por WhatsApp</a>
+              <p class="small" style="margin:14px 0 0">Se abrirá WhatsApp con tu pedido ya escrito para ${esc(SITE.lider)}.</p>
+            </div>
+          </aside>
+        </div>`;
+
+        bindPanels(items, total);
+        bindFallbacks(root);
+      }
+
+      function bindPanels(items, total) {
+        root.querySelectorAll('input[name="m"]').forEach(r => r.addEventListener("change", () => {
+          method = r.value;
+          root.querySelectorAll("[data-panel]").forEach(p => p.classList.toggle("is-active", p.dataset.panel === method));
+        }));
+
+        const waBtn = document.getElementById("wa-send");
+        const wn = document.getElementById("w-nombre"), wc = document.getElementById("w-ciudad");
+        const setWa = () => {
+          const who = wn.value.trim() ? `Soy ${wn.value.trim()}` + (wc.value.trim() ? ` de ${wc.value.trim()}` : "") + ". " : "";
+          waBtn.href = waLink(`Hola Hernán, ${who}quiero hacer este pedido:\n${itemsText(items)}\nTotal: ${money(total)}\n¿Me confirmas disponibilidad y forma de pago?`);
+        };
+        wn.addEventListener("input", setWa); wc.addEventListener("input", setWa); setWa();
+
+        bindForm(document.getElementById("cod-form"), {
+          extra: () => ({ items: items.map(i => ({ id: i.id, nombre: i.nombre, qty: i.qty, subtotal: i.subtotal })), total }),
+          waText: d => `Hola Hernán, quiero hacer un pedido CONTRA ENTREGA:\n${itemsText(items)}\nTotal: ${money(total)}\n\nNombre: ${d.nombre}\nDNI: ${d.dni}\nCelular: ${d.telefono}\nCiudad: ${d.ciudad}\nDirección: ${d.direccion}${d.referencia ? "\nReferencia: " + d.referencia : ""}`,
+          onSuccess: (r, d) => {
+            lastOrder = { folio: r.folio, nombre: d.nombre, total, items };
+            Cart.clear();
+            confirmation();
+          }
+        });
+      }
+
+      function confirmation() {
+        const o = lastOrder;
+        root.innerHTML = `
+          <div class="done" style="max-width:640px;margin:0 auto;padding-bottom:var(--section)">
+            <div class="done__icon" aria-hidden="true">✓</div>
+            <p class="eyebrow">Pedido ${esc(o.folio)}</p>
+            <h2>¡Gracias, ${esc(o.nombre.split(" ")[0])}! <em>Pedido recibido.</em></h2>
+            <p class="lead" style="margin:18px auto 0">Te llamaremos para confirmar la entrega. Pagas ${money(o.total)} al recibir tu pedido.</p>
+            <div class="btn-row" style="justify-content:center">
+              <a class="btn btn-solid" href="${waLink("Hola Hernán, acabo de hacer el pedido " + o.folio + " contra entrega.")}" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+              <a class="btn" href="tienda.html">Volver a la tienda</a>
+            </div>
+          </div>`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      root.addEventListener("click", e => {
+        const q = e.target.closest("[data-q]");
+        if (q) { const it = Cart.read().find(i => i.id === q.dataset.q); if (it) Cart.set(it.id, it.qty + Number(q.dataset.d)); }
+        const rm = e.target.closest("[data-rm]");
+        if (rm) Cart.set(rm.dataset.rm, 0);
+      });
+      root.addEventListener("change", e => {
+        const qi = e.target.closest("[data-qi]");
+        if (qi) Cart.set(qi.dataset.qi, Math.max(0, parseInt(qi.value, 10) || 0));
+      });
+      document.addEventListener("cart:change", () => { if (!lastOrder) render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

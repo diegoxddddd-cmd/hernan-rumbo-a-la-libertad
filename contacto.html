@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda Sicuani y contacto — Rumbo a la Libertad</title>
+  <meta name="description" content="Centro de Servicio DXN Sicuani: Jr. Comercio 212, Sicuani, Canchis, Cusco. Teléfono y WhatsApp 964 978 700.">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='50%25' y='58%25' font-family='Georgia' font-style='italic' font-size='40' fill='%23fff' text-anchor='middle' dominant-baseline='middle'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><span>Tienda Sicuani</span></nav>
+        <p class="eyebrow">Centro de Servicio DXN Sicuani</p>
+        <h1>Te esperamos <em>en Sicuani.</em></h1>
+        <p class="lead">Visítanos para comprar, recoger tu pedido o conversar sobre el negocio. También te atendemos por WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:var(--section)">
+      <div class="store bg-stone" style="background:var(--stone)">
+        <div class="store__info">
+          <div class="store__list" style="margin-top:0">
+            <div><span class="label">Dirección</span><p id="c-dir"></p></div>
+            <div><span class="label">Teléfono y WhatsApp</span><p><a id="c-tel"></a></p></div>
+            <div><span class="label">Correo</span><p><a id="c-mail"></a></p></div>
+            <div><span class="label">Horario</span><p id="c-hor"></p></div>
+          </div>
+          <div class="btn-row" style="margin-top:auto">
+            <a class="btn btn-solid" id="c-wa" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn" id="c-map" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+        </div>
+        <div class="store__map" id="c-mapa"></div>
+      </div>
+    </section>
+
+    <section class="section bg-paper">
+      <div class="container split">
+        <div class="reveal">
+          <p class="eyebrow">Escríbenos</p>
+          <h2>¿Tienes una consulta? <em>Te respondemos.</em></h2>
+          <p class="lead">Déjanos tu mensaje y te contactamos lo antes posible. Para pedidos rápidos, usa WhatsApp.</p>
+          <div class="media-frame" style="margin-top:40px;aspect-ratio:16/11" id="store-photo"></div>
+        </div>
+        <form class="form reveal" id="contact-form" novalidate>
+          <input type="hidden" name="tipo" value="contacto">
+          <div class="hp" aria-hidden="true"><label>No llenar <input name="web" tabindex="-1" autocomplete="off"></label></div>
+          <div class="form-row">
+            <div class="field"><label for="f-nombre">Nombre completo <span class="req">*</span></label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
+            <div class="field"><label for="f-tel">Celular / WhatsApp <span class="req">*</span></label><input id="f-tel" name="telefono" required inputmode="tel" autocomplete="tel"></div>
+          </div>
+          <div class="field"><label for="f-mail">Correo electrónico</label><input id="f-mail" name="correo" type="email" autocomplete="email"></div>
+          <div class="field"><label for="f-int">Me interesa</label>
+            <select id="f-int" name="interes"><option>Comprar productos</option><option>Emprender con Hernán</option><option>Estado de mi pedido</option><option>Otro</option></select>
+          </div>
+          <div class="field"><label for="f-msg">Mensaje <span class="req">*</span></label><textarea id="f-msg" name="mensaje" required></textarea></div>
+          <label class="check"><input type="checkbox" name="acepto" required> <span>Acepto la <a href="legal.html#privacidad">política de privacidad</a> y el tratamiento de mis datos para responder mi consulta.</span></label>
+          <div class="form-status" role="status" aria-live="polite"></div>
+          <button class="btn btn-solid" type="submit">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/forms.js"></script>
+  <script>
+    (function () {
+      const S = SITE;
+      document.getElementById("c-dir").innerHTML = S.tienda.direccion + "<br>" + S.tienda.ciudad;
+      const tel = document.getElementById("c-tel"); tel.textContent = "+51 " + S.telefono; tel.href = "tel:+51" + S.telefono.replace(/\s/g, "");
+      const mail = document.getElementById("c-mail"); mail.textContent = S.correo; mail.href = "mailto:" + S.correo;
+      document.getElementById("c-hor").textContent = S.tienda.horario;
+      document.getElementById("c-wa").href = waLink();
+      document.getElementById("c-map").href = S.tienda.mapaLink;
+      document.getElementById("c-mapa").innerHTML = `<iframe src="${S.tienda.mapa}" title="Mapa del Centro de Servicio DXN Sicuani" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      document.getElementById("store-photo").innerHTML = photo("tienda", "", 'loading="lazy"');
+      bindForm(document.getElementById("contact-form"), {
+        ok: "¡Gracias! Recibimos tu mensaje y te responderemos pronto.",
+        waText: d => `Hola Hernán, soy ${d.nombre}. ${d.mensaje}`
+      });
+    })();
+  </script>
+</body>
+</html>

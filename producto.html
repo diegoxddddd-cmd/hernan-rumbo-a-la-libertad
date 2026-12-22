@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Producto — Rumbo a la Libertad</title>
+  <meta name="description" content="Producto DXN disponible en el Centro de Servicio Sicuani. Pide contra entrega, por WhatsApp o en DXN eWorld.">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='50%25' y='58%25' font-family='Georgia' font-style='italic' font-size='40' fill='%23fff' text-anchor='middle' dominant-baseline='middle'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container" id="product-root"></div>
+
+    <section class="section bg-paper" aria-labelledby="rel-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">También te puede gustar</p>
+            <h2 id="rel-title">Completa <em>tu rutina.</em></h2>
+          </div>
+          <a class="btn" href="tienda.html">Ver toda la tienda</a>
+        </div>
+        <div class="grid grid-4 compact" id="related"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const id = new URLSearchParams(location.search).get("p");
+      const p = PRODUCTOS.find(x => x.id === id) || PRODUCTOS[0];
+      const cat = CATEGORIAS.find(c => c.id === p.cat);
+      document.title = p.nombre + " — Rumbo a la Libertad";
+      const md = document.querySelector('meta[name="description"]'); if (md) md.content = p.desc;
+
+      document.getElementById("product-root").innerHTML = `
+      <nav class="breadcrumb" aria-label="Ruta" style="padding-top:40px"><a href="index.html">Inicio</a><span>/</span><a href="tienda.html">Tienda</a><span>/</span><a href="tienda.html?cat=${cat.id}">${cat.nombre}</a><span>/</span><span>${esc(p.nombre)}</span></nav>
+      <div class="product">
+        <div class="product__media">
+          ${p.tag ? `<span class="chip">${esc(p.tag)}</span>` : ""}
+          <img src="${p.img.replace("w=900", "w=1400")}" alt="${esc(p.nombre)}" width="1120" height="1400">
+        </div>
+        <div>
+          <p class="eyebrow">${cat.nombre}</p>
+          <h1 class="product__title">${esc(p.nombre)}</h1>
+          <div class="product__sub">${esc(p.sub)}</div>
+          <p class="lead">${esc(p.desc)}</p>
+          <div class="product__price"><strong>${money(p.precio)}</strong><span>${esc(p.presentacion)}</span></div>
+
+          <div class="buy">
+            <div class="qty" aria-label="Cantidad">
+              <button type="button" data-step="-1" aria-label="Quitar uno">−</button>
+              <input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Cantidad">
+              <button type="button" data-step="1" aria-label="Añadir uno">+</button>
+            </div>
+            <button class="btn btn-solid" type="button" data-add="${p.id}" data-use-qty>Añadir al carrito</button>
+          </div>
+          <div class="buy-alt">
+            <a class="btn" id="wa-buy" target="_blank" rel="noopener">${ICON.wa} Pedir por WhatsApp</a>
+            <button class="btn" type="button" data-eworld>Comprar en DXN eWorld</button>
+          </div>
+
+          <div class="notice"><span><strong>Contra entrega en Sicuani y Cusco.</strong> Añade al carrito, llena tus datos y paga al recibir. Envíos al resto del Perú coordinados por WhatsApp.</span></div>
+
+          <div class="spec">
+            <details open><summary>Descripción</summary><div><p style="margin:0">${esc(p.desc)}</p></div></details>
+            <details><summary>Modo de uso</summary><div>${esc(p.uso)}</div></details>
+            <details><summary>Ingredientes</summary><div>${esc(p.ingredientes)}</div></details>
+            <details><summary>Envíos y devoluciones</summary><div><ul><li>Recojo gratis en el Centro de Servicio DXN Sicuani, Jr. Comercio 212.</li><li>Contra entrega en Sicuani y Cusco.</li><li>Envíos a todo el Perú por agencia; costo según destino.</li><li>10 días hábiles para devolver productos sin abrir. <a href="legal.html#devoluciones" style="text-decoration:underline">Ver política</a>.</li></ul></div></details>
+          </div>
+          <p class="small" style="margin-top:24px">Los productos DXN no pretenden diagnosticar, tratar, curar ni prevenir enfermedades. Información de producto basada en <a href="https://www.dxn2u.com" target="_blank" rel="noopener" style="text-decoration:underline">dxn2u.com</a>.</p>
+        </div>
+      </div>`;
+
+      const qty = document.getElementById("qty");
+      document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => {
+        qty.value = Math.min(99, Math.max(1, (parseInt(qty.value, 10) || 1) + Number(b.dataset.step)));
+        updateWa();
+      }));
+      qty.addEventListener("input", updateWa);
+      function updateWa() {
+        const n = Math.max(1, parseInt(qty.value, 10) || 1);
+        document.getElementById("wa-buy").href = waLink(`Hola Hernán, quiero pedir:\n• ${n} × ${p.nombre} (${money(p.precio)} c/u)\nTotal: ${money(p.precio * n)}\n¿Me ayudas con el pedido?`);
+      }
+      updateWa();
+
+      const rel = PRODUCTOS.filter(x => x.id !== p.id && x.cat === p.cat).concat(PRODUCTOS.filter(x => x.id !== p.id && x.cat !== p.cat && x.destacado)).slice(0, 4);
+      document.getElementById("related").innerHTML = rel.map(productCard).join("");
+    })();
+  </script>
+</body>
+</html>
