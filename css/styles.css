@@ -653,3 +653,9 @@ legend { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transfor
   .btn-row .btn { flex: 1 1 auto; }
   .gallery { grid-auto-rows: 150px; gap: 8px; }
 }
+
+/* Ubicación de la foto del hero */
+.hero__place { position: absolute; z-index: 3; left: 43%; bottom: clamp(24px, 4vw, 44px); display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: rgba(15, 30, 42, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 900px) {
+  .hero__place { left: var(--gutter); bottom: 18px; font-size: 10px; }
+}
